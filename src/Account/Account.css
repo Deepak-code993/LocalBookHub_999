@@ -1,0 +1,225 @@
+.account-page {
+  min-height: 100vh;
+  padding: 20px clamp(18px, 4vw, 48px) 40px;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card,
+.stats-section,
+.book-activity {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  background: var(--accent-a);
+}
+
+.profile-info h2 {
+  margin: 0 0 5px;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+}
+
+.profile-info p {
+  margin: 3px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.profile-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn,
+.logout-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.edit-btn {
+  background: var(--accent-a);
+}
+
+.edit-btn:hover {
+  background: #0052a3;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-strong);
+}
+
+.logout-btn {
+  background: var(--accent-danger);
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-strong);
+}
+
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat-box {
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.stat-box h3 {
+  margin: 0;
+  color: var(--accent-a);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stat-box p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.activity-section {
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.activity-section h3 {
+  margin: 0 0 10px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+
+.activity-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.activity-row::-webkit-scrollbar {
+  height: 7px;
+}
+
+.activity-row::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 99px;
+}
+
+.activity-row::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.45);
+  border-radius: 99px;
+}
+
+.activity-card {
+  min-width: 160px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-a);
+  box-shadow: var(--shadow-soft);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.activity-name {
+  margin: 0 0 5px;
+  color: #f2f6ff;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.activity-price {
+  margin: 0;
+  font-weight: 700;
+  color: #c8d7ff;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 860px) {
+  .account-page {
+    padding: 16px 14px 28px;
+  }
+
+  .profile-card {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .profile-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .edit-btn,
+  .logout-btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .stats-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,7 @@
+*const [showParagraph, setShowParagraph] = useState(false);
+showParagraph is the state value (boolean).
+Initial value is false.
+When you call setShowParagraph(true), React updates showParagraph to true.
+Then class "show" is applied, so CSS rules in .signup-info p.show make it visible.
+
+

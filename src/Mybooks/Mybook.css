@@ -1,0 +1,210 @@
+.mybooks-page {
+  min-height: 100vh;
+  padding: 18px;
+  background: var(--bg-main);
+  position: relative;
+  overflow: hidden;
+}
+
+.mybooks-page::before {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mybooks-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mybooks-page .page-title {
+  margin: 18px 0 16px;
+  color: var(--text-main);
+  font-size: 2rem;
+  letter-spacing: -0.3px;
+  font-weight: 700;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin: 6px 0 24px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabs button {
+  min-width: 120px;
+  padding: 11px 18px;
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 217, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tabs button:hover {
+  border-color: var(--accent-a);
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+}
+
+.tabs button.active {
+  background: var(--gradient-primary);
+  color: #ffffff;
+  border-color: var(--accent-a);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+.mybooks-grid,
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 220px));
+  justify-content: center;
+  gap: 18px;
+  animation: fadeInUp 0.7s ease-out 0.2s both;
+}
+
+.mybook-card {
+  background: var(--surface-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 217, 255, 0.08);
+  text-align: left;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mybook-card:hover {
+  border-color: var(--accent-a);
+  box-shadow: 0 8px 25px rgba(0, 217, 255, 0.2);
+  transform: translateY(-4px);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.mybook-image-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.mybook-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.mybook-card:hover img {
+  transform: scale(1.05);
+}
+
+.mybook-card h4 {
+  margin: 10px 0 6px;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.mybook-card p {
+  margin: 0;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 0.95rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px 14px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 860px) {
+  .mybooks-page {
+    padding: 14px;
+  }
+
+  .mybooks-page .page-title {
+    font-size: 1.6rem;
+    margin: 14px 0 14px;
+  }
+
+  .tabs {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tabs button {
+    min-width: 0;
+    flex: 1 1 calc(50% - 8px);
+    padding: 10px 12px;
+  }
+
+  .mybooks-grid,
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .tabs button {
+    flex-basis: 100%;
+  }
+
+  .mybooks-grid,
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+}

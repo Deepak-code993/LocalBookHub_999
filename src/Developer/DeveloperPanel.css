@@ -1,0 +1,133 @@
+.developer-page {
+  min-height: 100vh;
+  padding: 20px clamp(18px, 4vw, 44px) 40px;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.developer-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin: 20px 0 24px;
+}
+
+.developer-header h1 {
+  margin: 0 0 8px;
+}
+
+.developer-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.developer-logout-btn,
+.developer-card-actions button,
+.developer-book-card button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: #fff;
+  background: var(--accent-a);
+  font-weight: 600;
+}
+
+.developer-logout-btn {
+  background: var(--accent-danger);
+}
+
+.developer-section {
+  margin-bottom: 24px;
+}
+
+.developer-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.developer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.developer-card,
+.developer-book-card,
+.developer-empty {
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-soft);
+  border-radius: 14px;
+}
+
+.developer-card {
+  padding: 16px;
+}
+
+.developer-card h3,
+.developer-book-card h3 {
+  margin: 0 0 8px;
+}
+
+.developer-card p,
+.developer-book-card p {
+  margin: 4px 0;
+  color: var(--text-muted);
+}
+
+.developer-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.developer-stats span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.88rem;
+}
+
+.developer-card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.developer-card-actions .danger-strong,
+.developer-book-card button,
+.developer-logout-btn {
+  background: var(--accent-danger);
+}
+
+.developer-book-list {
+  display: grid;
+  gap: 12px;
+}
+
+.developer-book-card {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+
+.developer-empty {
+  padding: 18px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .developer-header,
+  .developer-book-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
