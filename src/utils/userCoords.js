@@ -1,4 +1,3 @@
-const LEGACY_KEY = "userCoords";
 const PROFILE_KEY = "userProfile";
 export const USER_COORDS_UPDATED_EVENT = "localbookhub:user-coords-updated";
 
@@ -42,16 +41,11 @@ export const getStoredUserCoords = () => {
       localStorage.setItem(scopedKey, JSON.stringify(profile.coords));
       return profile.coords;
     }
-
-    // One-time fallback for older data saved before per-account isolation.
-    const legacyRaw = localStorage.getItem(LEGACY_KEY);
-    if (!legacyRaw) return null;
-    const parsed = JSON.parse(legacyRaw);
-    localStorage.setItem(scopedKey, JSON.stringify(parsed));
-    return parsed;
   } catch {
     return null;
   }
+
+  return null;
 };
 
 export const setStoredUserCoords = (coords) => {

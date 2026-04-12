@@ -210,6 +210,24 @@
   box-shadow: 0 8px 20px rgba(0, 217, 255, 0.1);
 }
 
+.selected-location-panel {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 217, 255, 0.16);
+  background: rgba(30, 41, 59, 0.45);
+}
+
+.selected-location-panel p {
+  margin: 0;
+  color: var(--text-main);
+}
+
+.selected-location-panel p + p {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
 .map-wrap iframe {
   display: block;
   border: 0;

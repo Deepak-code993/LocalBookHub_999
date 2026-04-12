@@ -6,7 +6,7 @@ const navItems = [
   { to: "/category", label: "Books" },
 ];
 
-const Navbar = ({ onSignIn, onJoinNow }) => {
+const Navbar = ({ onSignIn, onJoinNow, onAdminSignIn }) => {
   const navigate = useNavigate();
 
   return (
@@ -37,6 +37,9 @@ const Navbar = ({ onSignIn, onJoinNow }) => {
         </button>
         <button type="button" className="signin-btn" onClick={onSignIn}>
           Sign in
+        </button>
+        <button type="button" className="signin-btn" onClick={onAdminSignIn}>
+          Admin
         </button>
         <button type="button" className="join-btn" onClick={onJoinNow}>
           Join Now

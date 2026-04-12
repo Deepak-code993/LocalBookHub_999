@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import TopNavbar from "../Home/Topnavbar";
-import { saveBookListing } from "../data/bookStore";
+import { getBookById, saveBookListing, updateBookListing } from "../data/bookStore";
 import "./Sellnow.css";
-
-const PAGE_TITLE = "Sell / Donate Book";
 
 const SellNow = () => {
   const navigate = useNavigate();
+  const { bookId } = useParams();
+  const isEditing = Boolean(bookId);
   const [typedTitle, setTypedTitle] = useState("");
   const [formData, setFormData] = useState({
     bookName: "",
@@ -23,19 +23,75 @@ const SellNow = () => {
 
   const [coords, setCoords] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isLoading, setIsLoading] = useState(isEditing);
+  const [existingImage, setExistingImage] = useState("");
+  const pageTitle = isEditing ? "Edit Book Listing" : "Sell / Donate Book";
+  const username = localStorage.getItem("username") || "";
 
   useEffect(() => {
     let index = 0;
     const typing = setInterval(() => {
       index += 1;
-      setTypedTitle(PAGE_TITLE.slice(0, index));
-      if (index >= PAGE_TITLE.length) {
+      setTypedTitle(pageTitle.slice(0, index));
+      if (index >= pageTitle.length) {
         clearInterval(typing);
       }
     }, 90);
 
     return () => clearInterval(typing);
-  }, []);
+  }, [pageTitle]);
+
+  useEffect(() => {
+    let isMounted = true;
+    if (!isEditing) {
+      setIsLoading(false);
+      return undefined;
+    }
+
+    getBookById(bookId)
+      .then((book) => {
+        if (!isMounted) return;
+        if (!book) {
+          navigate("/mybooks");
+          return;
+        }
+
+        if ((book.sellerName || "").trim().toLowerCase() !== username.trim().toLowerCase()) {
+          alert("Only the seller can edit this listing.");
+          navigate(`/book/${book.id}`);
+          return;
+        }
+
+        setFormData({
+          bookName: book.name || "",
+          image: null,
+          type: book.type || "sell",
+          condition: book.condition || "good",
+          price: Number(book.price) > 0 ? String(book.price) : "",
+          description: book.description || "",
+          exactLocation: book.exactLocation || "",
+          sellerPhone: book.sellerPhone || "",
+          sellerEmail: book.sellerEmail || "",
+        });
+        setExistingImage(book.image || "");
+        const nextCoords =
+          book.coords?.lat != null && book.coords?.lng != null ? book.coords : null;
+        setCoords(nextCoords);
+      })
+      .catch(() => {
+        if (isMounted) {
+          alert("Unable to load this listing for editing.");
+          navigate("/mybooks");
+        }
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [bookId, isEditing, navigate, username]);
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -77,7 +133,7 @@ const SellNow = () => {
     try {
       const imageDataUrl = formData.image
         ? await readFileAsDataUrl(formData.image)
-        : "";
+        : existingImage;
 
       const listing = {
         name: formData.bookName,
@@ -93,14 +149,37 @@ const SellNow = () => {
         sellerEmail: formData.sellerEmail,
       };
 
+      if (isEditing) {
+        const updated = await updateBookListing(bookId, {
+          ...listing,
+          editorName: username,
+        });
+        navigate(`/book/${updated.id}`);
+        return;
+      }
+
       const created = await saveBookListing(listing);
       navigate(`/book/${created.id}`);
     } catch (error) {
-      alert(error.message || "Unable to create listing right now. Make sure backend is running.");
+      alert(
+        error.message ||
+          (isEditing
+            ? "Unable to update listing right now. Make sure backend is running."
+            : "Unable to create listing right now. Make sure backend is running.")
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="sell-page">
+        <TopNavbar />
+        <h2 className="page-title">Loading listing...</h2>
+      </div>
+    );
+  }
 
   return (
     <div className="sell-page">
@@ -136,7 +215,7 @@ const SellNow = () => {
               name="image"
               accept="image/*"
               onChange={handleChange}
-              required
+              required={!isEditing}
             />
           </div>
 
@@ -229,9 +308,20 @@ const SellNow = () => {
             Update Current Location
           </button>
           <button type="submit" className="submit-btn">
-            {isSubmitting ? "Submitting..." : "Submit Listing"}
+            {isSubmitting ? (isEditing ? "Saving..." : "Submitting...") : isEditing ? "Save Changes" : "Submit Listing"}
           </button>
         </div>
+
+        {coords && (
+          <div className="selected-location-panel">
+            <p>
+              <strong>Current Location:</strong> {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}
+            </p>
+            <p>
+              This is the location that will be saved with this listing.
+            </p>
+          </div>
+        )}
 
         {coords && (
           <div className="map-wrap">

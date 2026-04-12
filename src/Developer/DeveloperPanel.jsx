@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import TopNavbar from "../Home/Topnavbar";
-import { deleteAdminBook, deleteAdminUser, getAdminBooks, getAdminUsers } from "../data/userStore";
+import { deleteAdminBook, deleteAdminUser, getAdminBooks, getAdminUsers, isAdminAuthenticated, logoutAdmin } from "../data/userStore";
 import "./DeveloperPanel.css";
 
 const DeveloperPanel = () => {
@@ -10,7 +10,7 @@ const DeveloperPanel = () => {
   const [books, setBooks] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const loadDashboard = async () => {
+  const loadDashboard = useCallback(async () => {
     setIsLoading(true);
     try {
       const [userItems, bookItems] = await Promise.all([getAdminUsers(), getAdminBooks()]);
@@ -24,11 +24,15 @@ const DeveloperPanel = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [navigate]);
 
   useEffect(() => {
+    if (!isAdminAuthenticated()) {
+      navigate("/admin");
+      return;
+    }
     loadDashboard();
-  }, []);
+  }, [loadDashboard, navigate]);
 
   const handleDeleteUser = async (username, deleteBooks) => {
     const confirmText = deleteBooks
@@ -58,7 +62,7 @@ const DeveloperPanel = () => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("username");
     localStorage.removeItem("isDeveloper");
-    localStorage.removeItem("adminToken");
+    logoutAdmin();
     navigate("/");
   };
 

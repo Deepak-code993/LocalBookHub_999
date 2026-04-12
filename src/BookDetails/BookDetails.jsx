@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import TopNavbar from "../Home/Topnavbar";
 import { buyBook, getBookById, toggleShortlistBook } from "../data/bookStore";
+import { getUserProfile } from "../data/userStore";
 import { calculateDistanceKm } from "../utils/distance";
 import { getStoredUserCoords, USER_COORDS_UPDATED_EVENT } from "../utils/userCoords";
 import "./BookDetails.css";
@@ -9,6 +10,11 @@ import "./BookDetails.css";
 const labelize = (value) => {
   if (!value) return "Not specified";
   return value.charAt(0).toUpperCase() + value.slice(1);
+};
+
+const formatCoordsLabel = (coords) => {
+  if (!coords || coords.lat == null || coords.lng == null) return "Not specified";
+  return `${Number(coords.lat).toFixed(5)}, ${Number(coords.lng).toFixed(5)}`;
 };
 
 const normalizePhoneForWhatsApp = (phone) => {
@@ -25,8 +31,10 @@ const normalizePhoneForWhatsApp = (phone) => {
 
 const BookDetails = () => {
   const { bookId } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const [book, setBook] = useState(null);
+  const [sellerProfile, setSellerProfile] = useState(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [userCoords, setUserCoords] = useState(getStoredUserCoords());
@@ -57,7 +65,36 @@ const BookDetails = () => {
     };
   }, []);
 
-  const distanceKm = useMemo(() => calculateDistanceKm(userCoords, book?.coords), [userCoords, book]);
+  useEffect(() => {
+    let isMounted = true;
+    if (!book?.sellerName) {
+      setSellerProfile(null);
+      return undefined;
+    }
+
+    getUserProfile(book.sellerName)
+      .then((profile) => {
+        if (isMounted) setSellerProfile(profile);
+      })
+      .catch(() => {
+        if (isMounted) setSellerProfile(null);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [book?.sellerName]);
+
+  const sellerCoords = sellerProfile?.coords?.lat != null && sellerProfile?.coords?.lng != null
+    ? sellerProfile.coords
+    : book?.coords;
+  const sellerLocation = sellerProfile?.location?.trim() || book?.exactLocation || "";
+  const isOwner = (book?.sellerName || "").trim().toLowerCase() === username.trim().toLowerCase();
+  const shortlistOwner = (location.state?.shortlistOwner || "").trim().toLowerCase();
+  const isViewingAnotherUsersShortlist =
+    Boolean(shortlistOwner) && shortlistOwner !== username.trim().toLowerCase();
+
+  const distanceKm = useMemo(() => calculateDistanceKm(userCoords, sellerCoords), [userCoords, sellerCoords]);
 
   const isShortlisted = useMemo(() => {
     if (!book || !username) return false;
@@ -107,6 +144,10 @@ const BookDetails = () => {
   };
 
   const handleShortlist = async () => {
+    if (isViewingAnotherUsersShortlist) {
+      return;
+    }
+
     if (!isLoggedIn) {
       navigate(`/?auth=required&next=${encodeURIComponent(`/book/${book.id}`)}&mode=register&reason=buy`);
       return;
@@ -129,7 +170,13 @@ const BookDetails = () => {
 
       <div className="book-details-card">
         <div className="book-image-wrap">
-          <img src={book.image} alt={book.name} />
+          {book.image ? (
+            <img src={book.image} alt={book.name} />
+          ) : (
+            <div className="book-image-placeholder">
+              <span>{(book.name || "Book").slice(0, 1).toUpperCase()}</span>
+            </div>
+          )}
         </div>
 
         <div className="book-details-content">
@@ -153,7 +200,7 @@ const BookDetails = () => {
             </div>
             <div>
               <span className="meta-label">Location</span>
-              <p>{book.exactLocation || "Not specified"}</p>
+              <p>{sellerLocation || "Not specified"}</p>
             </div>
             <div>
               <span className="meta-label">Distance</span>
@@ -163,7 +210,22 @@ const BookDetails = () => {
                   : "Enable location to see distance"}
               </p>
             </div>
+            <div>
+              <span className="meta-label">Seller Coords</span>
+              <p>{formatCoordsLabel(sellerCoords)}</p>
+            </div>
           </div>
+
+          {sellerCoords?.lat != null && sellerCoords?.lng != null && (
+            <div className="book-location-map">
+              <iframe
+                title="seller-location-map"
+                width="100%"
+                height="220"
+                src={`https://maps.google.com/maps?q=${sellerCoords.lat},${sellerCoords.lng}&z=15&output=embed`}
+              ></iframe>
+            </div>
+          )}
 
           <div className="book-description">
             <h4>Description</h4>
@@ -171,7 +233,7 @@ const BookDetails = () => {
           </div>
 
           <div className="seller-card">
-            <h4>{isLoggedIn ? "Seller Contact" : "Buy This Book"}</h4>
+            <h4>{isOwner ? "Your Listing" : isLoggedIn ? "Seller Contact" : "Buy This Book"}</h4>
             {!isLoggedIn && (
               <>
                 <p>You can read full book details without an account.</p>
@@ -191,22 +253,39 @@ const BookDetails = () => {
                 </p>
               </>
             )}
-            <button
-              className="buy-now-btn"
-              type="button"
-              onClick={handleBuyAttempt}
-              disabled={isSaving}
-            >
-              {isLoggedIn ? "Buy + Contact Seller on WhatsApp" : "Login / Register to Buy"}
-            </button>
-            <button
-              className="buy-now-btn secondary-btn"
-              type="button"
-              onClick={handleShortlist}
-              disabled={isSaving}
-            >
-              {isShortlisted ? "Remove from Shortlist" : "Shortlist This Book"}
-            </button>
+            {isOwner ? (
+              <>
+                <p>This is your own listing, so buyer contact actions are hidden here.</p>
+                <button
+                  className="buy-now-btn"
+                  type="button"
+                  onClick={() => navigate(`/sell/${book.id}/edit`)}
+                >
+                  Edit Listing
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  className="buy-now-btn"
+                  type="button"
+                  onClick={handleBuyAttempt}
+                  disabled={isSaving}
+                >
+                  {isLoggedIn ? "Buy + Contact Seller on WhatsApp" : "Login / Register to Buy"}
+                </button>
+                {!isViewingAnotherUsersShortlist && (
+                  <button
+                    className="buy-now-btn secondary-btn"
+                    type="button"
+                    onClick={handleShortlist}
+                    disabled={isSaving}
+                  >
+                    {isShortlisted ? "Remove from Shortlist" : "Shortlist This Book"}
+                  </button>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>

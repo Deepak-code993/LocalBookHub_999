@@ -21,9 +21,13 @@ const Category = () => {
 
   useEffect(() => {
     let isMounted = true;
-    getAllBooks().then((items) => {
-      if (isMounted) setBooks(items);
-    });
+    getAllBooks()
+      .then((items) => {
+        if (isMounted) setBooks(items);
+      })
+      .catch(() => {
+        if (isMounted) setBooks([]);
+      });
     return () => {
       isMounted = false;
     };
@@ -40,8 +44,10 @@ const Category = () => {
   }, []);
 
   const getDistanceLabel = (bookCoords) => {
+    if (!bookCoords || bookCoords.lat == null || bookCoords.lng == null) return "Seller location missing";
+    if (!userCoords || userCoords.lat == null || userCoords.lng == null) return "Set your location";
     const distanceKm = calculateDistanceKm(userCoords, bookCoords);
-    if (distanceKm == null) return "Location needed";
+    if (distanceKm == null) return "Location unavailable";
     return `${distanceKm.toFixed(1)} km away`;
   };
 
@@ -73,6 +79,12 @@ const Category = () => {
         </p>
       )}
 
+      {books.length === 0 && (
+        <div className="category-empty-state">
+          No real listings have been added yet. Once users post books, they will appear here by category.
+        </div>
+      )}
+
       {categories.map((category, index) => (
         <div key={index} className="shelf-section">
           <div className="shelf-header">
@@ -81,19 +93,29 @@ const Category = () => {
           </div>
 
           <div className="shelf-row">
-            {getSortedBooks(category).map((book) => (
-              <Link className="shelf-book-card" key={book.id} to={`/book/${book.id}`}>
-                <img
-                  src={book.image}
-                  alt={book.name}
-                />
-                <p className="book-name">{book.name}</p>
-                <p className="book-price">
-                  {Number(book.price) > 0 ? `INR ${book.price}` : "Free"}
-                </p>
-                <p className="book-distance">{getDistanceLabel(book.coords)}</p>
-              </Link>
-            ))}
+            {getSortedBooks(category).length === 0 ? (
+              <div className="category-shelf-empty">No books in this category yet.</div>
+            ) : (
+              getSortedBooks(category).map((book) => (
+                <Link className="shelf-book-card" key={book.id} to={`/book/${book.id}`}>
+                  {book.image ? (
+                    <img
+                      src={book.image}
+                      alt={book.name}
+                    />
+                  ) : (
+                    <div className="shelf-book-placeholder">
+                      <span>{(book.name || "Book").slice(0, 1).toUpperCase()}</span>
+                    </div>
+                  )}
+                  <p className="book-name">{book.name}</p>
+                  <p className="book-price">
+                    {Number(book.price) > 0 ? `INR ${book.price}` : "Free"}
+                  </p>
+                  <p className="book-distance">{getDistanceLabel(book.coords)}</p>
+                </Link>
+              ))
+            )}
           </div>
         </div>
       ))}

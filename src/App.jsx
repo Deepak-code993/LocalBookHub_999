@@ -7,6 +7,8 @@ import Category from "./Categories/Category";
 import Account from "./Account/Account";
 import BookDetails from "./BookDetails/BookDetails";
 import About from "./About/About";
+import Admin from "./Admin/Admin";
+import DeveloperPanel from "./Developer/DeveloperPanel";
 
 const getAuthReason = (pathname) => {
   if (pathname.startsWith("/sell")) return "sell";
@@ -57,6 +59,14 @@ function App() {
           }
         />
         <Route
+          path="/sell/:bookId/edit"
+          element={
+            <ProtectedRoute>
+              <SellNow />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/category"
           element={<Category />}
         />
@@ -72,6 +82,8 @@ function App() {
           path="/book/:bookId"
           element={<BookDetails />}
         />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/developer" element={<DeveloperPanel />} />
       </Routes>
     </Router>
   );

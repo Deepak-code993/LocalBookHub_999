@@ -10,9 +10,13 @@ const BookRow = ({ title, query = "" }) => {
 
   useEffect(() => {
     let isMounted = true;
-    getAllBooks().then((items) => {
-      if (isMounted) setBooks(items);
-    });
+    getAllBooks()
+      .then((items) => {
+        if (isMounted) setBooks(items);
+      })
+      .catch(() => {
+        if (isMounted) setBooks([]);
+      });
     return () => {
       isMounted = false;
     };
@@ -29,8 +33,10 @@ const BookRow = ({ title, query = "" }) => {
   }, []);
 
   const getDistanceLabel = (bookCoords) => {
+    if (!bookCoords || bookCoords.lat == null || bookCoords.lng == null) return "Seller location missing";
+    if (!userCoords || userCoords.lat == null || userCoords.lng == null) return "Set your location";
     const distanceKm = calculateDistanceKm(userCoords, bookCoords);
-    if (distanceKm == null) return "Location needed";
+    if (distanceKm == null) return "Location unavailable";
     return `${distanceKm.toFixed(1)} km away`;
   };
 
@@ -61,7 +67,13 @@ const BookRow = ({ title, query = "" }) => {
       <div className="book-row">
         {sortedBooks.map((book) => (
           <Link className="book-card" key={book.id} to={`/book/${book.id}`}>
-            <img src={book.image} alt={book.name} />
+            {book.image ? (
+              <img src={book.image} alt={book.name} />
+            ) : (
+              <div className="book-card-placeholder">
+                <span>{(book.name || "Book").slice(0, 1).toUpperCase()}</span>
+              </div>
+            )}
 
             <div className="book-info">
               <div className="price-distance">
@@ -79,6 +91,10 @@ const BookRow = ({ title, query = "" }) => {
 
       {normalizedQuery && sortedBooks.length === 0 && (
         <div className="empty-search-state">No books found for "{query}".</div>
+      )}
+
+      {!normalizedQuery && sortedBooks.length === 0 && (
+        <div className="empty-search-state">No book listings yet. Add the first real listing from the Sell page.</div>
       )}
     </div>
   );

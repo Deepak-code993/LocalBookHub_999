@@ -17,6 +17,7 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, default: "", trim: true },
     location: { type: String, default: "", trim: true },
     coords: { type: coordsSchema, default: () => ({ lat: null, lng: null }) },
+    banned: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

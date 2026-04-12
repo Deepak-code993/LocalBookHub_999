@@ -26,6 +26,19 @@
   border-radius: 10px;
 }
 
+.book-image-placeholder {
+  width: 100%;
+  min-height: 320px;
+  max-height: 520px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(21, 101, 192, 0.28), rgba(13, 32, 58, 0.95));
+  color: #ffffff;
+  font-size: 4rem;
+  font-weight: 700;
+}
+
 .book-details-content h2 {
   margin: 0;
   color: var(--text-main);
@@ -74,6 +87,15 @@
   margin: 0 0 8px;
   color: var(--text-main);
   font-weight: 600;
+}
+
+.book-location-map {
+  margin-bottom: 16px;
+}
+
+.book-location-map iframe {
+  border: 0;
+  border-radius: 12px;
 }
 
 .book-description p {

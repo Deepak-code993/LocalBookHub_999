@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
-import { loginUser, registerUser } from "../data/userStore";
+import { loginAdmin, loginUser, registerUser } from "../data/userStore";
 import { setStoredUserCoords, storeUserProfile } from "../utils/userCoords";
 import "./Signup.css";
 
@@ -29,7 +29,7 @@ const authReasonContent = {
 };
 
 const Signup = () => {
-  const headingText = "Online Bookshelf For You";
+  const headingText = "OOnline Bookshelf For You";
   const booksInfoText =
     "Browse a large collection of books across genres and discover affordable picks near your location.";
   const featuredInfoText =
@@ -41,7 +41,7 @@ const Signup = () => {
 
   const [displayText, setDisplayText] = useState("");
   const [showDescription, setShowDescription] = useState(false);
-  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [authMode, setAuthMode] = useState("login");
   const [typedBooksInfo, setTypedBooksInfo] = useState("");
   const [typedFeaturedInfo, setTypedFeaturedInfo] = useState("");
   const [authPrompt, setAuthPrompt] = useState("");
@@ -64,6 +64,8 @@ const Signup = () => {
     password: "",
     confirmPassword: "",
   });
+  const isRegisterMode = authMode === "register";
+  const isAdminMode = authMode === "admin";
 
   const handleLoginChange = (e) => {
     const { name, value } = e.target;
@@ -85,6 +87,24 @@ const Signup = () => {
     e.preventDefault();
     const params = new URLSearchParams(location.search);
     const nextPath = params.get("next") || "/home";
+
+    if (isAdminMode) {
+      if (!loginData.username || !loginData.password) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      try {
+        await loginAdmin({
+          username: loginData.username,
+          password: loginData.password,
+        });
+        navigate("/admin");
+      } catch (error) {
+        alert(error.message || "Login failed");
+      }
+      return;
+    }
 
     if (!isRegisterMode) {
       if (!loginData.username || !loginData.password) {
@@ -146,8 +166,8 @@ const Signup = () => {
     }
   };
 
-  const openAuthPanel = (registerMode) => {
-    setIsRegisterMode(registerMode);
+  const openAuthPanel = (mode = "login") => {
+    setAuthMode(mode);
     authRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -180,10 +200,13 @@ const Signup = () => {
     const content = authReasonContent[reason] || null;
 
     if (mode === "register") {
-      setIsRegisterMode(true);
+      setAuthMode("register");
+      authRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (mode === "admin") {
+      setAuthMode("admin");
       authRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (mode === "login" || authRequired) {
-      setIsRegisterMode(false);
+      setAuthMode("login");
       authRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -237,8 +260,9 @@ const Signup = () => {
     <div className="signup-page">
       <div className="hero-shell">
         <Navbar
-          onSignIn={() => openAuthPanel(false)}
-          onJoinNow={() => openAuthPanel(true)}
+          onSignIn={() => openAuthPanel("login")}
+          onJoinNow={() => openAuthPanel("register")}
+          onAdminSignIn={() => openAuthPanel("admin")}
         />
         <div className="overlay"></div>
 
@@ -262,7 +286,7 @@ const Signup = () => {
             <button
               type="button"
               className="get-started-btn"
-              onClick={() => openAuthPanel(true)}
+              onClick={() => openAuthPanel("register")}
             >
               Create Account
             </button>
@@ -296,11 +320,42 @@ const Signup = () => {
           onSubmit={handleSubmit}
         >
           {authPrompt && <p className="auth-required-message">{authPrompt}</p>}
-          <h2>{isRegisterMode ? authHeading : "Sign In to LocalBookHub"}</h2>
+          <div className="auth-mode-tabs">
+            <button
+              type="button"
+              className={`auth-mode-tab${authMode === "login" ? " auth-mode-tab-active" : ""}`}
+              onClick={() => setAuthMode("login")}
+            >
+              User Login
+            </button>
+            <button
+              type="button"
+              className={`auth-mode-tab${authMode === "register" ? " auth-mode-tab-active" : ""}`}
+              onClick={() => setAuthMode("register")}
+            >
+              Register
+            </button>
+            <button
+              type="button"
+              className={`auth-mode-tab${authMode === "admin" ? " auth-mode-tab-active" : ""}`}
+              onClick={() => setAuthMode("admin")}
+            >
+              Admin Login
+            </button>
+          </div>
+          <h2>
+            {isRegisterMode
+              ? authHeading
+              : isAdminMode
+                ? "Admin Access"
+                : "Sign In to LocalBookHub"}
+          </h2>
           <p className="auth-subtext">
             {isRegisterMode
               ? authSubtext
-              : "Welcome back. Sign in to buy, sell, shortlist books, and manage your account."}
+              : isAdminMode
+                ? "Use your admin credentials to manage users, books, and transactions."
+                : "Welcome back. Sign in to buy, sell, shortlist books, and manage your account."}
           </p>
           <button
             type="button"
@@ -315,14 +370,14 @@ const Signup = () => {
               <input
                 type="text"
                 name="username"
-                placeholder="Enter username"
+                placeholder={isAdminMode ? "Enter admin username" : "Enter username"}
                 value={loginData.username}
                 onChange={handleLoginChange}
               />
               <input
                 type="password"
                 name="password"
-                placeholder="Enter password"
+                placeholder={isAdminMode ? "Enter admin password" : "Enter password"}
                 value={loginData.password}
                 onChange={handleLoginChange}
               />
@@ -385,16 +440,34 @@ const Signup = () => {
 
           <div className="auth-buttons">
             <button type="submit" className="primary-btn">
-              {isRegisterMode ? "Create Account" : "Sign In"}
+              {isRegisterMode ? "Create Account" : isAdminMode ? "Sign In as Admin" : "Sign In"}
             </button>
             <button
               type="button"
               className="secondary-btn"
-              onClick={() => setIsRegisterMode((prev) => !prev)}
+              onClick={() => setAuthMode(isRegisterMode ? "login" : "register")}
             >
               {isRegisterMode ? "I Have an Account" : "Create New Account"}
             </button>
           </div>
+          {!isAdminMode && (
+            <button
+              type="button"
+              className="admin-switch-btn"
+              onClick={() => setAuthMode("admin")}
+            >
+              Need admin access? Sign in here
+            </button>
+          )}
+          {isAdminMode && (
+            <button
+              type="button"
+              className="admin-switch-btn"
+              onClick={() => setAuthMode("login")}
+            >
+              Back to regular user login
+            </button>
+          )}
         </form>
       </section>
     </div>
