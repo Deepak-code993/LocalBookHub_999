@@ -192,6 +192,18 @@
   transform: translateY(-2px);
 }
 
+.sell-page .location-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sell-page .location-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .sell-page .submit-btn {
   background: var(--gradient-secondary);
   box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
@@ -234,6 +246,81 @@
   filter: invert(0.8) hue-rotate(180deg);
 }
 
+.manual-location-form {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 217, 255, 0.15);
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.location-form-title {
+  margin: 0 0 12px;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.manual-location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.manual-location-grid input {
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  background: rgba(30, 41, 59, 0.6);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.manual-location-grid input::placeholder {
+  color: var(--text-muted);
+}
+
+.manual-location-grid input:focus {
+  outline: none;
+  border-color: var(--accent-a);
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.3);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.manual-location-btn {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  background: rgba(0, 217, 255, 0.15);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 217, 255, 0.25);
+}
+
+.manual-location-btn:hover {
+  background: rgba(0, 217, 255, 0.25);
+  border-color: var(--accent-a);
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.2);
+}
+
+/* Add padding to RegionSelector inside manual-location-form */
+.manual-location-form > .region-selector {
+  margin-bottom: 12px;
+}
+
 @media (max-width: 860px) {
   .sell-page {
     padding: 16px 14px 30px;
@@ -254,6 +341,10 @@
   .sell-page .location-btn,
   .sell-page .submit-btn {
     width: 100%;
+  }
+
+  .manual-location-grid {
+    grid-template-columns: 1fr !important;
   }
 }
 

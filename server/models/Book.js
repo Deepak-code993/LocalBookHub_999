@@ -12,6 +12,7 @@ const bookSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     image: { type: String, default: "" },
+    category: { type: String, enum: ["Fiction", "Non-Fiction", "Science", "Literature", "Others"], default: "Others" },
     condition: { type: String, enum: ["new", "good", "average", "bad"], default: "good" },
     price: { type: Number, default: 0, min: 0 },
     type: { type: String, enum: ["sell", "donate"], default: "sell" },

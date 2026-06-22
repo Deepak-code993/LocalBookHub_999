@@ -60,12 +60,115 @@ const Signup = () => {
     fullName: "",
     email: "",
     phone: "",
-    location: "",
     password: "",
     confirmPassword: "",
   });
+  
+  const [validationErrors, setValidationErrors] = useState({});
+  const [usernameCheckError, setUsernameCheckError] = useState("");
   const isRegisterMode = authMode === "register";
   const isAdminMode = authMode === "admin";
+
+  // Validation functions
+  const validatePassword = (password) => {
+    const errors = [];
+    if (password.length < 8) {
+      errors.push("Password must be at least 8 characters");
+    }
+    if (!/[A-Z]/.test(password)) {
+      errors.push("Password must contain at least one capital letter");
+    }
+    if (!/[0-9]/.test(password)) {
+      errors.push("Password must contain at least one number");
+    }
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+      errors.push("Password must contain at least one special character");
+    }
+    return errors;
+  };
+
+  const validatePhoneNumber = (phone) => {
+    if (!phone.trim()) return []; // Phone is optional
+    const phoneRegex = /^[0-9\s\-+()]+$/;
+    if (!phoneRegex.test(phone) || phone.replace(/\D/g, "").length < 10) {
+      return ["Phone number must be valid"];
+    }
+    return [];
+  };
+
+  const livePasswordErrors = registerData.password
+    ? validatePassword(registerData.password)
+    : [];
+  const passwordErrorMessage =
+    validationErrors.password ||
+    (registerData.password && livePasswordErrors.length > 0
+      ? livePasswordErrors.join(", ")
+      : "");
+  const isPasswordValid =
+    Boolean(registerData.password) && livePasswordErrors.length === 0;
+
+  const checkUsernameExists = async (username) => {
+    if (!username.trim()) {
+      setUsernameCheckError("");
+      return false;
+    }
+
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL || "/api"}/users/${encodeURIComponent(username)}`
+      );
+      if (response.status === 200) {
+        setUsernameCheckError("This username already exists");
+        return true;
+      }
+      setUsernameCheckError("");
+      return false;
+    } catch {
+      setUsernameCheckError("");
+      return false;
+    }
+  };
+
+  const validateRegisterData = async () => {
+    const errors = {};
+
+    if (!registerData.username.trim()) {
+      errors.username = "Username is required";
+    } else if (await checkUsernameExists(registerData.username)) {
+      errors.username = "This username already exists";
+    }
+
+    if (!registerData.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(registerData.email)) {
+      errors.email = "Email is invalid";
+    }
+
+    if (!registerData.password) {
+      errors.password = "Password is required";
+    } else {
+      const passwordErrors = validatePassword(registerData.password);
+      if (passwordErrors.length > 0) {
+        errors.password = passwordErrors.join(", ");
+      }
+    }
+
+    if (!registerData.confirmPassword) {
+      errors.confirmPassword = "Please confirm your password";
+    } else if (registerData.password !== registerData.confirmPassword) {
+      errors.confirmPassword = "Passwords don't match";
+    }
+
+    if (registerData.phone) {
+      const phoneErrors = validatePhoneNumber(registerData.phone);
+      if (phoneErrors.length > 0) {
+        errors.phone = phoneErrors.join(", ");
+      }
+    }
+
+    setValidationErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
 
   const handleLoginChange = (e) => {
     const { name, value } = e.target;
@@ -81,6 +184,12 @@ const Signup = () => {
       ...prev,
       [name]: value,
     }));
+    setValidationErrors((prev) => {
+      if (!prev[name]) return prev;
+      const nextErrors = { ...prev };
+      delete nextErrors[name];
+      return nextErrors;
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -130,18 +239,9 @@ const Signup = () => {
       return;
     }
 
-    if (
-      !registerData.username ||
-      !registerData.email ||
-      !registerData.password ||
-      !registerData.confirmPassword
-    ) {
-      alert("Please fill all fields");
-      return;
-    }
-
-    if (registerData.password !== registerData.confirmPassword) {
-      alert("Password and Confirm Password must match");
+    // Validate registration data
+    const isValid = await validateRegisterData();
+    if (!isValid) {
       return;
     }
 
@@ -151,7 +251,6 @@ const Signup = () => {
         fullName: registerData.fullName,
         email: registerData.email,
         phone: registerData.phone,
-        location: registerData.location,
         password: registerData.password,
       });
       localStorage.setItem("isLoggedIn", "true");
@@ -386,55 +485,83 @@ const Signup = () => {
 
           {isRegisterMode && (
             <>
-              <input
-                type="text"
-                name="username"
-                placeholder="Username"
-                value={registerData.username}
-                onChange={handleRegisterChange}
-              />
-              <input
-                type="text"
-                name="fullName"
-                placeholder="Full name (optional)"
-                value={registerData.fullName}
-                onChange={handleRegisterChange}
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Email address"
-                value={registerData.email}
-                onChange={handleRegisterChange}
-              />
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone (optional)"
-                value={registerData.phone}
-                onChange={handleRegisterChange}
-              />
-              <input
-                type="text"
-                name="location"
-                placeholder="Location (optional)"
-                value={registerData.location}
-                onChange={handleRegisterChange}
-              />
-              <input
-                type="password"
-                name="password"
-                placeholder="Create password"
-                value={registerData.password}
-                onChange={handleRegisterChange}
-              />
-              <input
-                type="password"
-                name="confirmPassword"
-                placeholder="Confirm password"
-                value={registerData.confirmPassword}
-                onChange={handleRegisterChange}
-              />
+              <div className="form-group">
+                <input
+                  type="text"
+                  name="username"
+                  placeholder="Username"
+                  value={registerData.username}
+                  onChange={handleRegisterChange}
+                  className={validationErrors.username ? "input-error" : ""}
+                />
+                {validationErrors.username && (
+                  <span className="error-message">{validationErrors.username}</span>
+                )}
+              </div>
+              <div className="form-group">
+                <input
+                  type="text"
+                  name="fullName"
+                  placeholder="Full name (optional)"
+                  value={registerData.fullName}
+                  onChange={handleRegisterChange}
+                />
+              </div>
+              <div className="form-group">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email address"
+                  value={registerData.email}
+                  onChange={handleRegisterChange}
+                  className={validationErrors.email ? "input-error" : ""}
+                />
+                {validationErrors.email && (
+                  <span className="error-message">{validationErrors.email}</span>
+                )}
+              </div>
+              <div className="form-group">
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Phone"
+                  value={registerData.phone}
+                  onChange={handleRegisterChange}
+                  className={validationErrors.phone ? "input-error" : ""}
+                />
+                {validationErrors.phone && (
+                  <span className="error-message">{validationErrors.phone}</span>
+                )}
+              </div>
+              <div className="form-group">
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Create password"
+                  value={registerData.password}
+                  onChange={handleRegisterChange}
+                  className={passwordErrorMessage ? "input-error" : ""}
+                />
+                {passwordErrorMessage && (
+                  <span className="error-message">{passwordErrorMessage}</span>
+                )}
+                {isPasswordValid && (
+                  <span className="success-message">Password is valid</span>
+                )}
+              </div>
+              <div className="form-group">
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  placeholder="Confirm password"
+                  value={registerData.confirmPassword}
+                  onChange={handleRegisterChange}
+                  className={validationErrors.confirmPassword ? "input-error" : ""}
+                />
+                {validationErrors.confirmPassword && (
+                  <span className="error-message">{validationErrors.confirmPassword}</span>
+                )}
+              </div>
             </>
           )}
 

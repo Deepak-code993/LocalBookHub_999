@@ -11,7 +11,7 @@ const Navbar = ({ onSignIn, onJoinNow, onAdminSignIn }) => {
 
   return (
     <nav className="navbar landing-navbar">
-      <div className="brand">Bookshelf</div>
+      <div className="brand">LocalBookHub</div>
 
       <div className="landing-links">
         {navItems.map((item) => (

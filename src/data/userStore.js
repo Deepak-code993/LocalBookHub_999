@@ -110,6 +110,15 @@ export const updateUserLocation = async (username, payload) => {
   return data.user;
 };
 
+export const updateUserProfile = async (username, payload) => {
+  const data = await request(`/users/${encodeURIComponent(username)}/profile`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return data.user;
+};
+
 export const getAdminUsers = async () => {
   const data = await adminRequest("/admin/users");
   return data?.users || [];

@@ -53,10 +53,7 @@ const Category = () => {
 
   const getSortedBooks = (category) =>
     books
-      .filter((book) => {
-        const description = `${book.description || ""} ${book.name || ""}`.toLowerCase();
-        return category === "Others" || description.includes(category.toLowerCase());
-      })
+      .filter((book) => book.category === category)
       .sort((left, right) => {
         const leftDistance = calculateDistanceKm(userCoords, left.coords);
         const rightDistance = calculateDistanceKm(userCoords, right.coords);

@@ -265,6 +265,15 @@
   background: rgba(255, 255, 255, 0.14);
 }
 
+.quick-region-section {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.08), rgba(59, 130, 246, 0.05));
+  box-shadow: var(--shadow-soft);
+}
+
 .location-summary {
   margin-top: 10px;
   padding: 10px 12px;
@@ -292,6 +301,13 @@
   transform: translateY(-2px);
   box-shadow: var(--shadow-strong);
   background: #0052a3;
+}
+
+.location-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-soft);
 }
 
 .location-btn-glow {

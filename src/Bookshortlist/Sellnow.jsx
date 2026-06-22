@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import TopNavbar from "../Home/Topnavbar";
+import RegionSelector from "../components/RegionSelector";
 import { getBookById, saveBookListing, updateBookListing } from "../data/bookStore";
 import "./Sellnow.css";
 
@@ -12,6 +13,7 @@ const SellNow = () => {
   const [formData, setFormData] = useState({
     bookName: "",
     image: null,
+    category: "Others",
     type: "sell",
     condition: "good",
     price: "",
@@ -22,6 +24,10 @@ const SellNow = () => {
   });
 
   const [coords, setCoords] = useState(null);
+  const [manualCoords, setManualCoords] = useState(() => ({
+    lat: coords?.lat != null ? String(coords.lat) : "",
+    lng: coords?.lng != null ? String(coords.lng) : "",
+  }));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(isEditing);
   const [existingImage, setExistingImage] = useState("");
@@ -65,6 +71,7 @@ const SellNow = () => {
         setFormData({
           bookName: book.name || "",
           image: null,
+          category: book.category || "Others",
           type: book.type || "sell",
           condition: book.condition || "good",
           price: Number(book.price) > 0 ? String(book.price) : "",
@@ -77,6 +84,12 @@ const SellNow = () => {
         const nextCoords =
           book.coords?.lat != null && book.coords?.lng != null ? book.coords : null;
         setCoords(nextCoords);
+        if (nextCoords) {
+          setManualCoords({
+            lat: String(nextCoords.lat),
+            lng: String(nextCoords.lng),
+          });
+        }
       })
       .catch(() => {
         if (isMounted) {
@@ -111,11 +124,58 @@ const SellNow = () => {
 
   const updateLocation = () => {
     navigator.geolocation.getCurrentPosition((position) => {
-      setCoords({
+      const newCoords = {
         lat: position.coords.latitude,
         lng: position.coords.longitude,
+      };
+      setCoords(newCoords);
+      setManualCoords({
+        lat: String(newCoords.lat),
+        lng: String(newCoords.lng),
       });
     });
+  };
+
+  const handleManualChange = (event) => {
+    const { name, value } = event.target;
+    setManualCoords((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleManualSubmit = () => {
+    const lat = Number(manualCoords.lat);
+    const lng = Number(manualCoords.lng);
+
+    if (Number.isNaN(lat) || Number.isNaN(lng)) {
+      alert("Enter valid latitude and longitude values.");
+      return;
+    }
+
+    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      alert("Latitude must be between -90 and 90, and longitude between -180 and 180.");
+      return;
+    }
+
+    setCoords({ lat, lng });
+  };
+
+  // Handle region selection from dropdown
+  const handleRegionSelect = (region) => {
+    setCoords({
+      lat: region.lat,
+      lng: region.lng,
+    });
+    setManualCoords({
+      lat: String(region.lat),
+      lng: String(region.lng),
+    });
+    // Update exact location with the city name
+    setFormData((prev) => ({
+      ...prev,
+      exactLocation: region.name,
+    }));
   };
 
   const readFileAsDataUrl = (file) =>
@@ -138,6 +198,7 @@ const SellNow = () => {
       const listing = {
         name: formData.bookName,
         image: imageDataUrl,
+        category: formData.category,
         type: formData.type,
         condition: formData.condition,
         price: formData.type === "donate" ? 0 : Number(formData.price),
@@ -228,6 +289,17 @@ const SellNow = () => {
           </div>
 
           <div className="form-field">
+            <label>Category</label>
+            <select name="category" value={formData.category} onChange={handleChange}>
+              <option value="Fiction">Fiction</option>
+              <option value="Non-Fiction">Non-Fiction</option>
+              <option value="Science">Science</option>
+              <option value="Literature">Literature</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+
+          <div className="form-field">
             <label>Book Condition</label>
             <select
               name="condition"
@@ -297,6 +369,36 @@ const SellNow = () => {
               placeholder="Enter email"
             />
           </div>
+        </div>
+
+        <div className="manual-location-form">
+          <h3 className="location-form-title">📍 Quick Select Region</h3>
+          <RegionSelector onSelectRegion={handleRegionSelect} />
+        </div>
+
+        <div className="manual-location-form">
+          <h3 className="location-form-title">Manual Location Entry</h3>
+          <div className="manual-location-grid">
+            <input
+              type="number"
+              name="lat"
+              step="any"
+              placeholder="Latitude"
+              value={manualCoords.lat}
+              onChange={handleManualChange}
+            />
+            <input
+              type="number"
+              name="lng"
+              step="any"
+              placeholder="Longitude"
+              value={manualCoords.lng}
+              onChange={handleManualChange}
+            />
+          </div>
+          <button type="button" onClick={handleManualSubmit} className="manual-location-btn">
+            Save Manual Coordinates
+          </button>
         </div>
 
         <div className="form-actions">

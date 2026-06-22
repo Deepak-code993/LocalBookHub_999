@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import TopNavbar from "../Home/Topnavbar";
 import { Link, useNavigate } from "react-router-dom";
 import { getAllBooks } from "../data/bookStore";
-import { getUserProfile } from "../data/userStore";
+import { getUserProfile, updateUserProfile } from "../data/userStore";
 import { storeUserProfile } from "../utils/userCoords";
 import "./Account.css";
 
@@ -16,7 +16,16 @@ const Account = () => {
     phone: "",
     location: "",
   });
+  const [editMode, setEditMode] = useState(false);
+  const [editForm, setEditForm] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    location: "",
+  });
   const [allBooks, setAllBooks] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let isMounted = true;
@@ -26,12 +35,19 @@ const Account = () => {
       .then((profile) => {
         if (!isMounted) return;
         storeUserProfile(profile);
-        setUser({
+        const userData = {
           fullName: profile.fullName || profile.username || "User",
           username: profile.username || "",
           email: profile.email || "",
           phone: profile.phone || "",
           location: profile.location || "",
+        };
+        setUser(userData);
+        setEditForm({
+          fullName: userData.fullName,
+          email: userData.email,
+          phone: userData.phone,
+          location: userData.location,
         });
       })
       .catch(() => {
@@ -93,36 +109,157 @@ const Account = () => {
     navigate("/");
   };
 
+  const handleEditClick = () => {
+    setEditMode(true);
+    setError("");
+  };
+
+  const handleCancelEdit = () => {
+    setEditMode(false);
+    setError("");
+    setEditForm({
+      fullName: user.fullName,
+      email: user.email,
+      phone: user.phone,
+      location: user.location,
+    });
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setEditForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSaveProfile = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const updatedUser = await updateUserProfile(username, editForm);
+      setUser({
+        fullName: updatedUser.fullName || updatedUser.username || "User",
+        username: updatedUser.username || "",
+        email: updatedUser.email || "",
+        phone: updatedUser.phone || "",
+        location: updatedUser.location || "",
+      });
+      storeUserProfile(updatedUser);
+      setEditMode(false);
+    } catch (err) {
+      setError(err.message || "Failed to update profile");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="account-page">
       <TopNavbar />
 
       <div className="profile-card">
-        <div className="profile-left">
-          <div className="profile-avatar">
-            {(user.fullName || "U")
-              .split(" ")
-              .map((v) => v[0] || "")
-              .join("")
-              .slice(0, 2)
-              .toUpperCase()}
+        {!editMode ? (
+          <>
+            <div className="profile-left">
+              <div className="profile-avatar">
+                {(user.fullName || "U")
+                  .split(" ")
+                  .map((v) => v[0] || "")
+                  .join("")
+                  .slice(0, 2)
+                  .toUpperCase()}
+              </div>
+            </div>
+
+            <div className="profile-info">
+              <h2>{user.fullName || user.username || "User"}</h2>
+              <p>{user.username ? `@${user.username}` : "No username"}</p>
+              <p>{user.email || "No email"}</p>
+              <p>{user.phone || "No phone"}</p>
+              <p>{user.location || "No location"}</p>
+            </div>
+
+            <div className="profile-actions">
+              <button className="edit-btn" onClick={handleEditClick}>
+                Edit Profile
+              </button>
+              <button className="logout-btn" onClick={handleLogout}>
+                Logout
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="profile-edit-form">
+            <h3>Edit Profile</h3>
+            {error && <p className="error-message">{error}</p>}
+            
+            <div className="form-group">
+              <label htmlFor="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                value={editForm.fullName}
+                onChange={handleInputChange}
+                placeholder="Enter your full name"
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={editForm.email}
+                onChange={handleInputChange}
+                placeholder="Enter your email"
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="phone">Phone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value={editForm.phone}
+                onChange={handleInputChange}
+                placeholder="Enter your phone number"
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="location">Location</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                value={editForm.location}
+                onChange={handleInputChange}
+                placeholder="Enter your location"
+              />
+            </div>
+
+            <div className="form-actions">
+              <button 
+                className="save-btn" 
+                onClick={handleSaveProfile}
+                disabled={loading}
+              >
+                {loading ? "Saving..." : "Save Changes"}
+              </button>
+              <button 
+                className="cancel-btn" 
+                onClick={handleCancelEdit}
+                disabled={loading}
+              >
+                Cancel
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div className="profile-info">
-          <h2>{user.fullName || user.username || "User"}</h2>
-          <p>{user.username ? `@${user.username}` : "No username"}</p>
-          <p>{user.email || "No email"}</p>
-          <p>{user.phone || "No phone"}</p>
-          <p>{user.location || "No location"}</p>
-        </div>
-
-        <div className="profile-actions">
-          <button className="edit-btn">Edit Profile</button>
-          <button className="logout-btn" onClick={handleLogout}>
-            Logout
-          </button>
-        </div>
+        )}
       </div>
 
       <div className="stats-section">

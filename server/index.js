@@ -247,6 +247,42 @@ app.patch("/api/users/:username/location", async (req, res) => {
   }
 });
 
+app.patch("/api/users/:username/profile", async (req, res) => {
+  try {
+    const { fullName, email, phone, location } = req.body;
+    const normalizedUsername = String(req.params.username).trim().toLowerCase();
+    const activeUser = await getActiveUserOrReject(normalizedUsername, res, "update profile");
+    if (!activeUser) return;
+
+    const update = {};
+    if (typeof fullName === "string") {
+      update.fullName = fullName.trim();
+    }
+    if (typeof email === "string") {
+      update.email = email.trim().toLowerCase();
+    }
+    if (typeof phone === "string") {
+      update.phone = phone.trim();
+    }
+    if (typeof location === "string") {
+      update.location = location.trim();
+    }
+
+    const user = await User.findOneAndUpdate({ username: activeUser.username }, update, {
+      new: true,
+    });
+
+    if (!user) {
+      res.status(404).json({ message: "User not found" });
+      return;
+    }
+
+    res.json({ user: serializeUser(user) });
+  } catch (error) {
+    res.status(400).json({ message: error.message || "Unable to update profile" });
+  }
+});
+
 app.get("/api/books", async (req, res) => {
   try {
     const { type, sellerName, status } = req.query;
@@ -319,6 +355,7 @@ app.patch("/api/books/:bookId", async (req, res) => {
     const allowedUpdates = {
       name: typeof updates.name === "string" ? updates.name.trim() : book.name,
       image: typeof updates.image === "string" ? updates.image : book.image,
+      category: ["Fiction", "Non-Fiction", "Science", "Literature", "Others"].includes(updates.category) ? updates.category : book.category,
       type: updates.type === "donate" ? "donate" : "sell",
       condition: updates.condition || book.condition,
       price:

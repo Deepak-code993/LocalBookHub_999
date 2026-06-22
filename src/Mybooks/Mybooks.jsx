@@ -35,7 +35,7 @@ const MyBooks = () => {
   );
 
   const booksData = {
-    all: allBooks,
+    all: [...myListings, ...myShortlisted],
     bought: myBought,
     shortlisted: myShortlisted,
     sold: myListings.filter((book) => book.type === "sell"),
