@@ -690,14 +690,527 @@
 }
 
 /* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .admin-content {
+    padding: clamp(14px, 2vw, 20px);
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+
+  .admin-table {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 10px 12px;
+  }
+
+  .admin-book-name {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-page {
+    font-size: 0.95rem;
+  }
+
+  .admin-login-page {
+    padding: clamp(12px, 2vw, 20px);
+  }
+
+  .admin-login-card {
+    width: min(90vw, 100%);
+    padding: clamp(20px, 4vw, 32px) clamp(16px, 3vw, 28px);
+    border-radius: 18px;
+  }
+
+  .admin-login-title {
+    font-size: clamp(1.4rem, 2vw, 1.6rem);
+  }
+
+  .admin-login-icon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+  }
+
+  .admin-login-sub {
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+  }
+
+  .admin-field input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .admin-login-btn {
+    padding: 11px;
+    font-size: 0.95rem;
+  }
+
+  .admin-header {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .admin-brand-name {
+    font-size: 1rem;
+  }
+
+  .admin-header-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .admin-tabs {
+    padding: 12px 14px 0;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .admin-tab {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .admin-content {
+    padding: clamp(12px, 1.5vw, 18px);
+  }
+
+  .admin-section-title {
+    font-size: clamp(1rem, 1.1vw, 1.2rem);
+    margin-bottom: 14px;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+  }
+
+  .admin-stat-card {
+    padding: clamp(14px, 1.5vw, 18px) clamp(12px, 1.2vw, 14px);
+    border-radius: 12px;
+  }
+
+  .admin-stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+
+  .admin-stat-value {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+  }
+
+  .admin-stat-label {
+    font-size: 0.75rem;
+  }
+
+  .admin-section-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .admin-search {
+    width: 100%;
+    min-width: unset;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .admin-table-wrap {
+    border-radius: 10px;
+  }
+
+  .admin-table {
+    font-size: 0.8rem;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 9px 10px;
+  }
+
+  .admin-book-name {
+    max-width: 120px;
+  }
+
+  .admin-status-pill,
+  .admin-type-pill {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+  }
+
+  .admin-btn--sm {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+
+  .admin-modal-overlay {
+    padding: 16px;
+  }
+
+  .admin-modal {
+    width: min(85vw, 100%);
+    padding: clamp(24px, 3vw, 28px);
+    border-radius: 14px;
+  }
+
+  .admin-modal-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  .admin-modal-title {
+    font-size: 1rem;
+  }
+
+  .admin-modal-desc {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
+
+  .admin-modal-btns {
+    gap: 8px;
+  }
+
+  .admin-toast {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+
+  .admin-logged-as,
+  .admin-badge {
+    font-size: clamp(0.65rem, 0.75vw, 0.8rem);
+  }
+}
+
 @media (max-width: 600px) {
-  .admin-login-page { padding: 12px; }
-  .admin-header { align-items: flex-start; }
-  .admin-header-actions { width: 100%; justify-content: space-between; }
-  .admin-tabs { padding-inline: 10px; }
-  .admin-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .admin-section-header { flex-direction: column; align-items: flex-start; }
-  .admin-search { width: 100%; min-width: unset; }
+  .admin-login-page {
+    padding: 10px;
+  }
+
+  .admin-login-card {
+    width: 100%;
+    padding: clamp(18px, 3vw, 24px) clamp(14px, 2vw, 20px);
+    border-radius: 14px;
+  }
+
+  .admin-login-icon {
+    font-size: 2.2rem;
+  }
+
+  .admin-login-title {
+    font-size: 1.3rem;
+  }
+
+  .admin-login-sub {
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+  }
+
+  .admin-field {
+    gap: 5px;
+  }
+
+  .admin-field label {
+    font-size: 0.8rem;
+  }
+
+  .admin-field input {
+    padding: 9px 10px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+  }
+
+  .admin-login-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+    border-radius: 10px;
+  }
+
+  .admin-back-link {
+    margin-top: 14px;
+    font-size: 0.8rem;
+  }
+
+  .admin-header {
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .admin-header-brand {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .admin-shield {
+    font-size: 1.4rem;
+  }
+
+  .admin-brand-name {
+    font-size: 0.95rem;
+  }
+
+  .admin-badge {
+    font-size: 0.6rem;
+    padding: 1px 6px;
+  }
+
+  .admin-header-actions {
+    width: 100%;
+    gap: 8px;
+    flex-direction: column;
+    justify-content: stretch;
+  }
+
+  .admin-logged-as {
+    font-size: 0.75rem;
+  }
+
+  .admin-logout {
+    font-size: 0.8rem;
+  }
+
+  .admin-tabs {
+    padding: 10px 10px 0;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tab {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .admin-content {
+    padding: clamp(8px, 1.2vw, 14px);
+  }
+
+  .admin-section-title {
+    font-size: clamp(0.95rem, 1vw, 1.1rem);
+    margin-bottom: 12px;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .admin-stat-card {
+    padding: clamp(12px, 1.2vw, 16px);
+    border-radius: 10px;
+  }
+
+  .admin-stat-icon {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+  }
+
+  .admin-stat-value {
+    font-size: 1.3rem;
+  }
+
+  .admin-stat-label {
+    font-size: 0.7rem;
+  }
+
+  .admin-section-header {
+    gap: 8px;
+  }
+
+  .admin-search {
+    padding: 7px 10px;
+    font-size: 0.85rem;
+  }
+
+  .admin-table-wrap {
+    border-radius: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-table {
+    width: 100%;
+    min-width: 640px;
+    font-size: 0.75rem;
+  }
+
+  .admin-table th {
+    padding: 8px 9px;
+    font-size: 0.7rem;
+  }
+
+  .admin-table td {
+    padding: 8px 9px;
+  }
+
+  .admin-username-pill {
+    padding: 2px 6px;
+    font-size: 0.75rem;
+  }
+
+  .admin-book-name {
+    max-width: 100px;
+    font-size: 0.75rem;
+  }
+
+  .admin-email,
+  .admin-date,
+  .admin-condition {
+    font-size: 0.7rem;
+  }
+
+  .admin-status-pill,
+  .admin-type-pill {
+    font-size: 0.65rem;
+    padding: 1px 6px;
+  }
+
+  .admin-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
+  .admin-btn--sm {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+  }
+
+  .admin-action-btns {
+    gap: 4px;
+  }
+
+  .admin-empty-state {
+    padding: 40px 0;
+  }
+
+  .admin-empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  .admin-modal-overlay {
+    padding: 12px;
+  }
+
+  .admin-modal {
+    width: 100%;
+    padding: clamp(20px, 3vw, 24px);
+    border-radius: 12px;
+  }
+
+  .admin-modal-icon {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+
+  .admin-modal-title {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  .admin-modal-desc {
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+  }
+
+  .admin-modal-btns {
+    gap: 6px;
+  }
+
+  .admin-modal-btns .admin-btn {
+    min-width: 90px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .admin-toast {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .admin-login-card {
+    border-radius: 12px;
+  }
+
+  .admin-login-title {
+    font-size: 1.2rem;
+  }
+
+  .admin-header {
+    padding: 8px 10px;
+  }
+
+  .admin-shield {
+    font-size: 1.2rem;
+  }
+
+  .admin-brand-name {
+    font-size: 0.9rem;
+  }
+
+  .admin-tabs {
+    padding: 8px 8px 0;
+  }
+
+  .admin-tab {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-search {
+    font-size: 0.8rem;
+  }
+
+  .admin-table {
+    min-width: 500px;
+  }
+
+  .admin-modal {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-login-card {
+    width: 100%;
+    padding: 16px 12px;
+  }
+
+  .admin-login-title {
+    font-size: 1.1rem;
+  }
+
+  .admin-header {
+    padding: 8px;
+  }
+
+  .admin-content {
+    padding: 8px;
+  }
+}
   .admin-header-brand .admin-logged-as { display: none; }
   .admin-modal-overlay { padding: 12px; }
   .admin-modal { padding: 24px 18px; }
