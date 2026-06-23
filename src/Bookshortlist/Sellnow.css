@@ -3,7 +3,7 @@
   padding: 20px clamp(18px, 4vw, 48px) 42px;
   background: var(--bg-main);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .sell-page::before {
@@ -88,7 +88,7 @@
 
 .sell-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -169,6 +169,10 @@
   margin-top: 22px;
 }
 
+.form-actions > * {
+  flex: 1 1 220px;
+}
+
 .sell-page .location-btn,
 .sell-page .submit-btn {
   border: 0;
@@ -243,6 +247,7 @@
 .map-wrap iframe {
   display: block;
   border: 0;
+  width: 100%;
   filter: invert(0.8) hue-rotate(180deg);
 }
 
@@ -349,11 +354,23 @@
 }
 
 @media (max-width: 520px) {
+  .sell-page {
+    padding-inline: 10px;
+  }
+
   .form-field {
     padding: 10px;
   }
 
   .sell-page .page-subtitle {
     font-size: 0.88rem;
+  }
+
+  .sell-form {
+    padding: 10px;
+  }
+
+  .manual-location-form {
+    padding: 12px;
   }
 }

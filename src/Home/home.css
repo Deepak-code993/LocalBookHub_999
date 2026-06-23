@@ -1,7 +1,7 @@
 .home-page {
   min-height: 100vh;
   width: 100%;
-  padding: 14px;
+  padding: clamp(10px, 2.4vw, 18px);
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--bg-main);
@@ -29,7 +29,7 @@
 
 .top-navbar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
   gap: 10px;
   margin-bottom: 16px;
   background: rgba(10, 16, 30, 0.8);
@@ -53,6 +53,7 @@
 .nav-option-link {
   display: block;
   width: 100%;
+  min-height: 44px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
@@ -111,7 +112,7 @@
   border-radius: 22px;
   padding: clamp(24px, 4vw, 40px);
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.9fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(240px, 0.9fr);
   gap: 22px;
   align-items: stretch;
   background:
@@ -141,7 +142,7 @@
 .banner-slide-card h3 {
   margin: 0;
   max-width: 14ch;
-  font-size: clamp(2rem, 3vw, 3.25rem);
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
   line-height: 1.02;
   color: #f7fbff;
 }
@@ -340,7 +341,7 @@
 
 .book-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
   width: 100%;
   gap: 12px;
 }
@@ -369,7 +370,8 @@
 
 .book-card img {
   width: 100%;
-  height: 160px;
+  aspect-ratio: 4 / 5;
+  height: auto;
   object-fit: cover;
   border-radius: 10px;
   transition: transform 0.3s ease;
@@ -377,7 +379,7 @@
 
 .book-card-placeholder {
   width: 100%;
-  height: 160px;
+  aspect-ratio: 4 / 5;
   border-radius: 10px;
   display: grid;
   place-items: center;
@@ -423,18 +425,14 @@
 }
 
 @media (max-width: 1024px) {
-  .book-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .banner-slide-card {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 700px) {
-  .book-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .home-page .welcome-corner {
+    margin-left: 0;
   }
 
   .manual-location-grid {
@@ -451,6 +449,45 @@
   }
 
   .banner-points {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-side-panel {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-navbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .nav-option-link {
+    font-size: 0.88rem;
+    padding: 10px 6px;
+  }
+
+  .guest-banner {
+    font-size: 0.9rem;
+  }
+
+  .book-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .price-distance {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .top-navbar,
+  .book-row {
     grid-template-columns: 1fr;
   }
 }

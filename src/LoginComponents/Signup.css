@@ -29,7 +29,7 @@ body {
   box-shadow: 0 22px 70px rgba(2, 6, 20, 0.75);
   padding: clamp(20px, 3vw, 36px) clamp(18px, 3vw, 44px) clamp(28px, 3vw, 40px);
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .overlay {
@@ -65,6 +65,8 @@ body {
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .landing-link {
@@ -101,6 +103,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .browse-btn,
@@ -178,6 +182,7 @@ body {
   display: flex;
   justify-content: center;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .browse-hero-btn,
@@ -241,7 +246,7 @@ body {
 }
 
 .feature-card {
-  min-height: 250px;
+  min-height: 0;
   border-radius: 24px;
   padding: clamp(20px, 2.4vw, 30px);
   background: linear-gradient(145deg, rgba(42, 46, 56, 0.95) 0%, rgba(36, 40, 49, 0.95) 100%);
@@ -260,7 +265,6 @@ body {
   margin: 0;
   color: #b8bed2;
   line-height: 1.7;
-  min-height: 120px;
   position: relative;
 }
 
@@ -458,6 +462,10 @@ body {
 }
 
 @media (max-width: 760px) {
+  .hero-shell {
+    border-radius: 20px;
+  }
+
   .landing-navbar {
     flex-wrap: wrap;
     justify-content: center;
@@ -466,6 +474,11 @@ body {
   .landing-links {
     order: 3;
     width: 100%;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .landing-actions {
     justify-content: center;
   }
 
@@ -478,11 +491,36 @@ body {
     flex-direction: column;
   }
 
+  .browse-hero-btn,
+  .get-started-btn,
+  .learn-more-btn,
+  .browse-btn,
+  .signin-btn,
+  .join-btn {
+    width: 100%;
+  }
+
   .auth-mode-tabs {
     grid-template-columns: 1fr;
   }
 
   .hero-main {
     margin-top: 24px;
+  }
+}
+
+@media (max-width: 440px) {
+  .signup-page {
+    padding: 10px;
+  }
+
+  .hero-shell {
+    padding: 18px 14px 24px;
+    border-radius: 16px;
+  }
+
+  .brand {
+    width: 100%;
+    text-align: center;
   }
 }

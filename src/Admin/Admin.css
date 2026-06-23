@@ -19,7 +19,7 @@
   background: linear-gradient(145deg, #050a16 0%, #050a14 45%, #040915 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
-  padding: 40px 36px;
+  padding: clamp(24px, 6vw, 40px) clamp(18px, 5vw, 36px);
   box-shadow: 0 24px 64px rgba(2, 6, 20, 0.8);
   animation: adminFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -167,6 +167,7 @@
   top: 0;
   z-index: 50;
   backdrop-filter: blur(var(--glass-blur));
+  flex-wrap: wrap;
 }
 
 .admin-header-brand {
@@ -203,6 +204,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .admin-logged-as {
@@ -257,7 +260,7 @@
 /* ─── Content ─── */
 .admin-content {
   flex: 1;
-  padding: 24px 20px 40px;
+  padding: clamp(16px, 3vw, 24px) clamp(10px, 3vw, 20px) 40px;
   max-width: 1400px;
   width: 100%;
   margin: 0 auto;
@@ -401,7 +404,7 @@
 }
 
 .admin-table {
-  width: 100%;
+  width: max(760px, 100%);
   border-collapse: collapse;
   font-size: 0.88rem;
   background: var(--surface-strong);
@@ -594,7 +597,7 @@
 .admin-action-btns {
   display: flex;
   gap: 6px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 /* ─── Empty ─── */
@@ -688,8 +691,21 @@
 
 /* ─── Responsive ─── */
 @media (max-width: 600px) {
-  .admin-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .admin-login-page { padding: 12px; }
+  .admin-header { align-items: flex-start; }
+  .admin-header-actions { width: 100%; justify-content: space-between; }
+  .admin-tabs { padding-inline: 10px; }
+  .admin-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-section-header { flex-direction: column; align-items: flex-start; }
   .admin-search { width: 100%; min-width: unset; }
   .admin-header-brand .admin-logged-as { display: none; }
+  .admin-modal-overlay { padding: 12px; }
+  .admin-modal { padding: 24px 18px; }
+  .admin-modal-btns { flex-direction: column; }
+  .admin-modal-btns .admin-btn { width: 100%; }
+  .admin-toast { left: 12px; right: 12px; bottom: 12px; }
+}
+
+@media (max-width: 360px) {
+  .admin-stats-grid { grid-template-columns: 1fr; }
 }

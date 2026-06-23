@@ -3,7 +3,7 @@
   padding: 18px;
   background: var(--bg-main);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .mybooks-page::before {
@@ -93,8 +93,8 @@
 .mybooks-grid,
 .books-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 220px));
-  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  justify-content: stretch;
   gap: 18px;
   animation: fadeInUp 0.7s ease-out 0.2s both;
 }
@@ -208,10 +208,26 @@
 }
 
 @media (max-width: 520px) {
+  .mybooks-page {
+    padding-inline: 10px;
+  }
+
   .tabs button {
     flex-basis: 100%;
   }
 
+  .mybooks-grid,
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mybook-card {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 360px) {
   .mybooks-grid,
   .books-grid {
     grid-template-columns: 1fr;

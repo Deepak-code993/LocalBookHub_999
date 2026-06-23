@@ -140,8 +140,16 @@
 
 @media (max-width: 700px) {
   .region-selector-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
     padding: 10px 12px;
     font-size: 13px;
+  }
+
+  .region-name,
+  .region-state {
+    white-space: normal;
   }
 
   .region-coords {

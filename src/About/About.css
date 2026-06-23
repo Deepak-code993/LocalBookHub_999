@@ -13,6 +13,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .about-brand {
@@ -23,6 +24,7 @@
 .about-links {
   display: flex;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .about-links a {
@@ -33,7 +35,7 @@
 .about-content {
   max-width: 900px;
   margin: 56px auto 0;
-  padding: 26px;
+  padding: clamp(16px, 3vw, 26px);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -47,6 +49,7 @@
   margin-top: 20px;
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .about-btn {
@@ -56,6 +59,7 @@
   color: #fff;
   text-decoration: none;
   font-weight: 600;
+  text-align: center;
 }
 
 .about-btn.primary {
